@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>数据库初始化</h2>
+    <p>首次使用请点击初始化（会重建表并写入种子数据）。</p>
+    <form method="post" action="{{ url_for('ops_init_db') }}">
+        <button type="submit">初始化数据库</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>聚合统计</h2>
+    <p>商品总数：<strong>{{ aggregate_total.total_items if aggregate_total else 0 }}</strong></p>
+    <p>平均价格：<strong>{{ aggregate_avg.avg_price if aggregate_avg and aggregate_avg.avg_price is not none else 0 }}</strong></p>
+    <p>发布商品最多用户：
+        <strong>
+            {% if max_publisher %}
+            {{ max_publisher.user_name }} ({{ max_publisher.user_id }}) / {{ max_publisher.item_count }} 件
+            {% else %}
+            暂无
+            {% endif %}
+        </strong>
+    </p>
+
+    <h3>每类商品数量</h3>
+    <table>
+        <thead><tr><th>类别</th><th>数量</th></tr></thead>
+        <tbody>
+        {% for row in aggregate_by_category %}
+            <tr><td>{{ row.category }}</td><td>{{ row.cnt }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>视图展示</h2>
+    <h3>已售商品视图（商品名 + 买家 ID）</h3>
+    <table>
+        <thead><tr><th>item_id</th><th>item_name</th><th>buyer_id</th></tr></thead>
+        <tbody>
+        {% for row in sold_view %}
+            <tr><td>{{ row.item_id }}</td><td>{{ row.item_name }}</td><td>{{ row.buyer_id }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>未售商品视图</h3>
+    <table>
+        <thead><tr><th>item_id</th><th>item_name</th><th>category</th><th>price</th><th>seller_id</th></tr></thead>
+        <tbody>
+        {% for row in unsold_view %}
+            <tr>
+                <td>{{ row.item_id }}</td>
+                <td>{{ row.item_name }}</td>
+                <td>{{ row.category }}</td>
+                <td>{{ row.price }}</td>
+                <td>{{ row.seller_id }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

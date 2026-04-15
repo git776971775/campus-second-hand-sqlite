@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>商品列表（全量）</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>item_id</th><th>item_name</th><th>category</th><th>price</th><th>status</th><th>seller_id</th><th>seller_name</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for i in all_items %}
+            <tr>
+                <td>{{ i.item_id }}</td>
+                <td>{{ i.item_name }}</td>
+                <td>{{ i.category }}</td>
+                <td>{{ i.price }}</td>
+                <td>{{ '未售出' if i.status == 0 else '已售出' }}</td>
+                <td>{{ i.seller_id }}</td>
+                <td>{{ i.seller_name }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>数据操作（作业二）</h2>
+    <form method="post" action="{{ url_for('ops_add_custom_item') }}">
+        <button type="submit">插入自定义商品（i006）</button>
+    </form>
+
+    <form method="post" action="{{ url_for('ops_update_price') }}">
+        <label>修改价格：item_id</label>
+        <input name="item_id" value="i003" required>
+        <label>new_price</label>
+        <input name="new_price" value="88" required>
+        <button type="submit">执行改价</button>
+    </form>
+
+    <form method="post" action="{{ url_for('ops_delete_unsold') }}">
+        <label>删除未售商品 item_id</label>
+        <input name="item_id" value="i005" required>
+        <button type="submit">执行删除</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>基本查询展示（作业三）</h2>
+
+    <h3>所有未售出商品</h3>
+    <ul>
+    {% for i in unsold_items %}
+        <li>{{ i.item_id }} - {{ i.item_name }} - {{ i.price }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>价格 &gt; 30 商品</h3>
+    <ul>
+    {% for i in expensive_items %}
+        <li>{{ i.item_id }} - {{ i.item_name }} - {{ i.price }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>生活用品类商品</h3>
+    <ul>
+    {% for i in daily_goods_items %}
+        <li>{{ i.item_id }} - {{ i.item_name }} - {{ i.category }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>u001 发布的商品</h3>
+    <ul>
+    {% for i in u001_items %}
+        <li>{{ i.item_id }} - {{ i.item_name }} - status {{ i.status }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endblock %}
+

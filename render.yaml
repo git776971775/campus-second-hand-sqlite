@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: campus-second-hand-sqlite
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SQLITE_PATH
+        value: /var/data/sqlite.db
+    disk:
+      name: sqlite-disk
+      mountPath: /var/data
+      sizeGB: 1
+

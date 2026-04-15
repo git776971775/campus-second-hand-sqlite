@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>购买商品（作业七）</h2>
+    <form method="post" action="{{ url_for('purchase') }}">
+        <label>order_id</label>
+        <input name="order_id" value="o003" required>
+        <label>item_id</label>
+        <input name="item_id" value="i001" required>
+        <label>buyer_id</label>
+        <input name="buyer_id" value="u003" required>
+        <label>order_date</label>
+        <input name="order_date" value="2026-04-15" required>
+        <button type="submit">购买</button>
+    </form>
+    <p>已售商品不可重复购买（事务 + UNIQUE + 触发器保证）。</p>
+</section>
+
+<section class="card">
+    <h2>订单列表（全量）</h2>
+    <table>
+        <thead>
+            <tr><th>order_id</th><th>item_id</th><th>item_name</th><th>buyer_id</th><th>buyer_name</th><th>order_date</th></tr>
+        </thead>
+        <tbody>
+        {% for o in all_orders %}
+            <tr>
+                <td>{{ o.order_id }}</td>
+                <td>{{ o.item_id }}</td>
+                <td>{{ o.item_name }}</td>
+                <td>{{ o.buyer_id }}</td>
+                <td>{{ o.buyer_name }}</td>
+                <td>{{ o.order_date }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>连接查询展示（作业四）</h2>
+
+    <h3>所有已售商品及买家姓名</h3>
+    <ul>
+    {% for row in sold_with_buyer %}
+        <li>{{ row.item_id }} - {{ row.item_name }} - 买家 {{ row.buyer_name }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>卖家为 u001 的商品是否被购买</h3>
+    <ul>
+    {% for row in u001_sold_status %}
+        <li>{{ row.item_id }} - {{ row.item_name }} - {{ row.purchased_status }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endblock %}
+
